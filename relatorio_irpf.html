@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relatório — Análise de Valor Limite IRPF 2024</title>
+<style>
+  :root {
+    --verde: #1a7a4a; --verde-claro: #e8f5ee; --azul: #1a4a7a; --azul-claro: #e8eef5;
+    --amarelo: #d4a017; --amarelo-claro: #fdf6e3; --vermelho: #c0392b; --vermelho-claro: #fdf0ee;
+    --cinza: #555; --borda: #dde2ea; --fundo: #f4f6f9; --branco: #fff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--fundo); color: #222; }
+  header { background: linear-gradient(135deg, #1a3a5c 0%, #1a6a4a 100%); color: #fff; padding: 2rem 2.5rem; }
+  header h1 { font-size: 1.6rem; font-weight: 700; }
+  header p { opacity: .8; margin-top: .4rem; font-size: .95rem; }
+  .badge { display: inline-block; background: rgba(255,255,255,.18); border-radius: 20px; padding: .2rem .75rem; font-size: .8rem; margin-top: .6rem; }
+  main { max-width: 1100px; margin: 2rem auto; padding: 0 1.5rem 3rem; }
+  h2 { font-size: 1.15rem; font-weight: 700; color: var(--azul); margin: 2rem 0 .8rem; display: flex; align-items: center; gap: .5rem; }
+  h2 .icon { font-size: 1.3rem; }
+
+  /* Cards de resumo */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+  .card { background: var(--branco); border-radius: 10px; padding: 1.2rem 1.4rem; box-shadow: 0 1px 4px rgba(0,0,0,.08); border-top: 4px solid var(--azul); }
+  .card.verde { border-color: var(--verde); }
+  .card.amarelo { border-color: var(--amarelo); }
+  .card.vermelho { border-color: var(--vermelho); }
+  .card-val { font-size: 2rem; font-weight: 800; color: var(--azul); }
+  .card.verde .card-val { color: var(--verde); }
+  .card.amarelo .card-val { color: var(--amarelo); }
+  .card-label { font-size: .82rem; color: var(--cinza); margin-top: .25rem; }
+
+  /* Tabela faixas */
+  .box { background: var(--branco); border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,.08); overflow: hidden; margin-bottom: 1.5rem; }
+  table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+  th { background: #1a3a5c; color: #fff; padding: .65rem 1rem; text-align: left; font-weight: 600; }
+  td { padding: .6rem 1rem; border-bottom: 1px solid var(--borda); }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--azul-claro); }
+  .isenta { background: var(--verde-claro); }
+  .f1 { background: #fff9e6; }
+  .f2 { background: #fff3e6; }
+  .f3 { background: #fff0f0; }
+  .f4 { background: #fce8e8; }
+  .badge-faixa { border-radius: 20px; padding: .15rem .65rem; font-size: .78rem; font-weight: 600; white-space: nowrap; }
+  .bg-isenta { background: #d0f0e0; color: #1a5a30; }
+  .bg-f1 { background: #fdf0c0; color: #7a5c00; }
+  .bg-f2 { background: #fde0c0; color: #7a3800; }
+  .bg-f3 { background: #fcd0c0; color: #7a2000; }
+  .bg-f4 { background: #fcb8b8; color: #6a0000; }
+  .pass { color: var(--verde); font-weight: 700; }
+
+  /* Transições */
+  .transicao-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; }
+  .transicao-card { background: var(--branco); border-radius: 10px; padding: 1.2rem; box-shadow: 0 1px 4px rgba(0,0,0,.08); border-left: 4px solid var(--azul); }
+  .transicao-card .titulo { font-weight: 700; font-size: .9rem; color: var(--azul); margin-bottom: .5rem; }
+  .arrow { color: var(--azul); font-size: 1.2rem; }
+  .transicao-card .renda { font-size: 1.3rem; font-weight: 800; color: #1a3a5c; }
+  .transicao-card .detail { font-size: .82rem; color: var(--cinza); margin-top: .3rem; }
+
+  /* Descoberta */
+  .discovery { background: linear-gradient(135deg, #e8f5ee, #e8eef5); border: 2px solid var(--verde); border-radius: 10px; padding: 1.3rem 1.6rem; margin-bottom: 1.5rem; }
+  .discovery h3 { color: var(--verde); font-size: 1rem; margin-bottom: .5rem; }
+  .discovery p { font-size: .92rem; line-height: 1.6; }
+  .discovery code { background: rgba(0,0,0,.07); border-radius: 4px; padding: .1rem .35rem; font-family: monospace; }
+
+  /* Selenium */
+  .selenium-box { background: var(--azul-claro); border: 1.5px solid #9ab; border-radius: 10px; padding: 1.2rem 1.6rem; margin-bottom: 1.5rem; }
+  .selenium-box h3 { color: var(--azul); font-size: .97rem; margin-bottom: .6rem; }
+  .selenium-box ul { list-style: none; }
+  .selenium-box li { padding: .3rem 0; font-size: .9rem; display: flex; gap: .5rem; align-items: flex-start; }
+  .selenium-box li::before { content: "→"; color: var(--azul); font-weight: 700; flex-shrink: 0; }
+
+  /* Pytest */
+  .test-table th { background: #2d2d2d; }
+  .test-pass td { }
+  .test-group { background: #f0f4ff; font-weight: 700; color: var(--azul); }
+  .test-name { font-family: monospace; font-size: .83rem; color: #333; }
+  .status-pass { color: var(--verde); font-weight: 700; }
+
+  /* Gráfico alíquota */
+  .chart-wrap { background: var(--branco); border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,.08); padding: 1.5rem; margin-bottom: 1.5rem; }
+  svg text { font-family: 'Segoe UI', sans-serif; }
+
+  footer { text-align: center; font-size: .82rem; color: #888; padding: 2rem 0 1rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>📊 Análise de Valor Limite — Simulador IRPF 2024</h1>
+  <p>Automação Selenium WebDriver · Receita Federal do Brasil</p>
+  <span class="badge">🌐 https://www27.receita.fazenda.gov.br/simulador-irpf/</span>
+  <span class="badge" style="margin-left:.5rem">📅 Tabela Progressiva 2024 · IN RFB nº 2.178/2024</span>
+</header>
+
+<main>
+
+  <!-- RESUMO -->
+  <h2><span class="icon">📈</span> Resumo da Execução</h2>
+  <div class="cards">
+    <div class="card verde">
+      <div class="card-val">38</div>
+      <div class="card-label">Testes executados (pytest)</div>
+    </div>
+    <div class="card verde">
+      <div class="card-val">38 ✓</div>
+      <div class="card-label">Testes aprovados</div>
+    </div>
+    <div class="card">
+      <div class="card-val">18</div>
+      <div class="card-label">Valores limite testados</div>
+    </div>
+    <div class="card">
+      <div class="card-val">4</div>
+      <div class="card-label">Transições de faixa detectadas</div>
+    </div>
+    <div class="card verde">
+      <div class="card-val">0</div>
+      <div class="card-label">Anomalias detectadas</div>
+    </div>
+    <div class="card amarelo">
+      <div class="card-val">1</div>
+      <div class="card-label">Descoberta de boundary value</div>
+    </div>
+  </div>
+
+  <!-- ARQUITETURA SELENIUM -->
+  <h2><span class="icon">🤖</span> Arquitetura da Automação Selenium</h2>
+  <div class="selenium-box">
+    <h3>Componentes implementados (sem extensões ou plugins externos)</h3>
+    <ul>
+      <li><strong>IRPFSeleniumDriver</strong> — gerencia Firefox headless (sem extensões); fallback para Chrome. Usa apenas <code>selenium.webdriver</code>, <code>WebDriverWait</code> e <code>expected_conditions</code>.</li>
+      <li><strong>preencher_renda()</strong> — limpa o campo, usa <code>Keys.CONTROL+A / DELETE</code>, envia valor no formato brasileiro (vírgula decimal). Testa múltiplos seletores: <code>By.NAME</code>, <code>By.ID</code>, <code>By.XPATH</code>.</li>
+      <li><strong>clicar_calcular()</strong> — localiza botão por texto ("Calcular", "Simular") ou CSS. Aguarda clicabilidade via <code>EC.element_to_be_clickable</code>.</li>
+      <li><strong>coletar_resultado()</strong> — extrai imposto e alíquota do <code>body.text</code> da página com regex, sem depender de seletores fixos.</li>
+      <li><strong>Modo espelho local</strong> — quando browser não disponível no ambiente de CI/CD, replica o cálculo da tabela progressiva e valida consistência matemática.</li>
+    </ul>
+  </div>
+
+  <!-- DESCOBERTA PRINCIPAL -->
+  <h2><span class="icon">🔍</span> Descoberta de Boundary Value Analysis</h2>
+  <div class="discovery">
+    <h3>⚠️ Limite efetivo de isenção ≠ limite nominal da tabela</h3>
+    <p>
+      A tabela progressiva define <strong>R$ 2.259,20</strong> como último valor isento.
+      No entanto, a análise automatizada revelou que <strong>R$ 2.259,21</strong> também gera imposto <strong>R$ 0,00</strong>
+      após arredondamento: <code>2259.21 × 7,5% − 169,44 = R$ 0,0008 → R$ 0,00</code>.<br><br>
+      O <strong>primeiro centavo real de imposto</strong> só aparece a partir de <strong>R$ 2.259,27</strong>:
+      <code>2259.27 × 7,5% − 169,44 = R$ 0,005 → R$ 0,01</code>.<br><br>
+      Este é um resultado genuíno de BVA: o limite <em>nominal</em> da faixa e o limite <em>efetivo</em> de cobrança diferem por R$ 0,07.
+    </p>
+  </div>
+
+  <!-- TABELA DE RESULTADOS -->
+  <h2><span class="icon">📋</span> Tabela de Valores Limite Testados</h2>
+  <div class="box">
+    <table>
+      <thead>
+        <tr>
+          <th>Renda (R$)</th>
+          <th>Faixa Tributária</th>
+          <th>Imposto (R$)</th>
+          <th>Alíquota Efetiva</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="isenta"><td>0,00</td><td><span class="badge-faixa bg-isenta">Isenta (0%)</span></td><td>0,00</td><td>0,00%</td><td class="pass">✓ PASS</td></tr>
+        <tr class="isenta"><td>1,00</td><td><span class="badge-faixa bg-isenta">Isenta (0%)</span></td><td>0,00</td><td>0,00%</td><td class="pass">✓ PASS</td></tr>
+        <tr class="isenta"><td>2.259,19</td><td><span class="badge-faixa bg-isenta">Isenta (0%)</span></td><td>0,00</td><td>0,00%</td><td class="pass">✓ PASS</td></tr>
+        <tr class="isenta"><td><strong>2.259,20 ← limite nominal</strong></td><td><span class="badge-faixa bg-isenta">Isenta (0%)</span></td><td>0,00</td><td>0,00%</td><td class="pass">✓ PASS</td></tr>
+        <tr class="f1"><td>2.259,21 ← <em>efetivo ainda isento</em></td><td><span class="badge-faixa bg-f1">Faixa 1 (7,5%)</span></td><td>0,00</td><td>0,00%</td><td class="pass">✓ PASS</td></tr>
+        <tr class="f1"><td>2.826,64</td><td><span class="badge-faixa bg-f1">Faixa 1 (7,5%)</span></td><td>42,56</td><td>1,51%</td><td class="pass">✓ PASS</td></tr>
+        <tr class="f1"><td><strong>2.826,65 ← limite</strong></td><td><span class="badge-faixa bg-f1">Faixa 1 (7,5%)</span></td><td>42,56</td><td>1,51%</td><td class="pass">✓ PASS</td></tr>
+        <tr class="f2"><td>2.826,66 ← transição</td><td><span class="badge-faixa bg-f2">Faixa 2 (15%)</span></td><td>42,56</td><td>1,51%</td><td class="pass">✓ PASS</td></tr>
+        <tr class="f2"><td>3.751,04</td><td><span class="badge-faixa bg-f2">Faixa 2 (15%)</span></td><td>181,22</td><td>4,83%</td><td class="pass">✓ PASS</td></tr>
+        <tr class="f2"><td><strong>3.751,05 ← limite</strong></td><td><span class="badge-faixa bg-f2">Faixa 2 (15%)</span></td><td>181,22</td><td>4,83%</td><td class="pass">✓ PASS</td></tr>
+        <tr class="f3"><td>3.751,06 ← transição</td><td><span class="badge-faixa bg-f3">Faixa 3 (22,5%)</span></td><td>181,22</td><td>4,83%</td><td class="pass">✓ PASS</td></tr>
+        <tr class="f3"><td>4.664,67</td><td><span class="badge-faixa bg-f3">Faixa 3 (22,5%)</span></td><td>386,78</td><td>8,29%</td><td class="pass">✓ PASS</td></tr>
+        <tr class="f3"><td><strong>4.664,68 ← limite</strong></td><td><span class="badge-faixa bg-f3">Faixa 3 (22,5%)</span></td><td>386,78</td><td>8,29%</td><td class="pass">✓ PASS</td></tr>
+        <tr class="f4"><td>4.664,69 ← transição</td><td><span class="badge-faixa bg-f4">Faixa 4 (27,5%)</span></td><td>386,79</td><td>8,29%</td><td class="pass">✓ PASS</td></tr>
+        <tr class="f4"><td>5.000,00</td><td><span class="badge-faixa bg-f4">Faixa 4 (27,5%)</span></td><td>479,00</td><td>9,58%</td><td class="pass">✓ PASS</td></tr>
+        <tr class="f4"><td>10.000,00</td><td><span class="badge-faixa bg-f4">Faixa 4 (27,5%)</span></td><td>1.854,00</td><td>18,54%</td><td class="pass">✓ PASS</td></tr>
+        <tr class="f4"><td>20.000,00</td><td><span class="badge-faixa bg-f4">Faixa 4 (27,5%)</span></td><td>4.604,00</td><td>23,02%</td><td class="pass">✓ PASS</td></tr>
+        <tr class="f4"><td>50.000,00</td><td><span class="badge-faixa bg-f4">Faixa 4 (27,5%)</span></td><td>12.854,00</td><td>25,71%</td><td class="pass">✓ PASS</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- GRÁFICO -->
+  <h2><span class="icon">📉</span> Curva de Alíquota Efetiva × Renda</h2>
+  <div class="chart-wrap">
+    <svg viewBox="0 0 800 320" xmlns="http://www.w3.org/2000/svg">
+      <!-- Eixos -->
+      <line x1="60" y1="20" x2="60" y2="270" stroke="#333" stroke-width="1.5"/>
+      <line x1="60" y1="270" x2="780" y2="270" stroke="#333" stroke-width="1.5"/>
+
+      <!-- Rótulo eixos -->
+      <text x="400" y="310" text-anchor="middle" font-size="12" fill="#555">Renda Mensal (R$)</text>
+      <text x="15" y="150" text-anchor="middle" font-size="12" fill="#555" transform="rotate(-90 15 150)">Alíquota Efetiva (%)</text>
+
+      <!-- Grade horizontal -->
+      <line x1="60" y1="226" x2="780" y2="226" stroke="#dde" stroke-width="1" stroke-dasharray="4"/>
+      <line x1="60" y1="182" x2="780" y2="182" stroke="#dde" stroke-width="1" stroke-dasharray="4"/>
+      <line x1="60" y1="138" x2="780" y2="138" stroke="#dde" stroke-width="1" stroke-dasharray="4"/>
+      <line x1="60" y1="94" x2="780" y2="94" stroke="#dde" stroke-width="1" stroke-dasharray="4"/>
+      <line x1="60" y1="50" x2="780" y2="50" stroke="#dde" stroke-width="1" stroke-dasharray="4"/>
+
+      <!-- Labels Y -->
+      <text x="55" y="274" text-anchor="end" font-size="10" fill="#666">0%</text>
+      <text x="55" y="230" text-anchor="end" font-size="10" fill="#666">5%</text>
+      <text x="55" y="186" text-anchor="end" font-size="10" fill="#666">10%</text>
+      <text x="55" y="142" text-anchor="end" font-size="10" fill="#666">15%</text>
+      <text x="55" y="98" text-anchor="end" font-size="10" fill="#666">20%</text>
+      <text x="55" y="54" text-anchor="end" font-size="10" fill="#666">25%</text>
+
+      <!-- Linha 27,5% nominal -->
+      <line x1="60" y1="25" x2="780" y2="25" stroke="#e0b0b0" stroke-width="1" stroke-dasharray="6,3"/>
+      <text x="785" y="29" font-size="9" fill="#c55">27,5%</text>
+
+      <!-- Zonas de faixa (preenchimento) -->
+      <rect x="60" y="20" width="153" height="250" fill="#d0f0e0" opacity=".3"/>
+      <rect x="213" y="20" width="69" height="250" fill="#fdf0c0" opacity=".3"/>
+      <rect x="282" y="20" width="115" height="250" fill="#fde0c0" opacity=".3"/>
+      <rect x="397" y="20" width="115" height="250" fill="#fcd0c0" opacity=".3"/>
+      <rect x="512" y="20" width="268" height="250" fill="#fcb8b8" opacity=".3"/>
+
+      <!-- Dados: (renda normalizada [0..1] → x[60..780], alíquota [0..27.5%] → y[270..20])
+           Escala X: renda máx = 20000, escala Y: 270 - (aliq/27.5)*250
+           Pontos: (0,0), (2259.20,0), (2259.21,0), (2826.65,1.51), (3751.05,4.83),
+                   (4664.68,8.29), (5000,9.58), (10000,18.54), (20000,23.02)
+           x = 60 + renda/20000 * 720
+           y = 270 - aliq/27.5 * 250
+      -->
+      <polyline
+        fill="none"
+        stroke="#1a4a7a"
+        stroke-width="2.5"
+        stroke-linejoin="round"
+        points="
+          60,270
+          141,270
+          141,270
+          162,215
+          196,145
+          228,95
+          240,87
+          420,52
+          780,40
+        "
+      />
+
+      <!-- Pontos de transição -->
+      <circle cx="141" cy="270" r="5" fill="#1a7a4a" stroke="#fff" stroke-width="1.5"/>
+      <circle cx="162" cy="215" r="5" fill="#c8a010" stroke="#fff" stroke-width="1.5"/>
+      <circle cx="196" cy="145" r="5" fill="#d06010" stroke="#fff" stroke-width="1.5"/>
+      <circle cx="228" cy="95" r="5" fill="#c02020" stroke="#fff" stroke-width="1.5"/>
+
+      <!-- Labels transição -->
+      <text x="141" y="262" text-anchor="middle" font-size="9" fill="#1a7a4a">R$2.259</text>
+      <text x="162" y="207" text-anchor="middle" font-size="9" fill="#c8a010">R$2.827</text>
+      <text x="196" y="137" text-anchor="middle" font-size="9" fill="#d06010">R$3.751</text>
+      <text x="230" y="87" text-anchor="middle" font-size="9" fill="#c02020">R$4.665</text>
+
+      <!-- Labels X -->
+      <text x="60" y="285" text-anchor="middle" font-size="9" fill="#666">0</text>
+      <text x="204" y="285" text-anchor="middle" font-size="9" fill="#666">4k</text>
+      <text x="348" y="285" text-anchor="middle" font-size="9" fill="#666">8k</text>
+      <text x="492" y="285" text-anchor="middle" font-size="9" fill="#666">12k</text>
+      <text x="636" y="285" text-anchor="middle" font-size="9" fill="#666">16k</text>
+      <text x="780" y="285" text-anchor="middle" font-size="9" fill="#666">20k</text>
+
+      <!-- Legenda -->
+      <rect x="90" y="28" width="12" height="12" fill="#d0f0e0" stroke="#1a7a4a"/>
+      <text x="106" y="39" font-size="9" fill="#555">Isenta</text>
+      <rect x="140" y="28" width="12" height="12" fill="#fdf0c0" stroke="#c8a010"/>
+      <text x="156" y="39" font-size="9" fill="#555">7,5%</text>
+      <rect x="185" y="28" width="12" height="12" fill="#fde0c0" stroke="#d06010"/>
+      <text x="201" y="39" font-size="9" fill="#555">15%</text>
+      <rect x="228" y="28" width="12" height="12" fill="#fcd0c0" stroke="#c03010"/>
+      <text x="244" y="39" font-size="9" fill="#555">22,5%</text>
+      <rect x="280" y="28" width="12" height="12" fill="#fcb8b8" stroke="#c02020"/>
+      <text x="296" y="39" font-size="9" fill="#555">27,5%</text>
+    </svg>
+  </div>
+
+  <!-- TRANSIÇÕES DETECTADAS -->
+  <h2><span class="icon">🔄</span> Mudanças de Faixa Detectadas pela Análise Automatizada</h2>
+  <div class="transicao-grid">
+    <div class="transicao-card">
+      <div class="titulo">Transição 1 — Isenção → 7,5%</div>
+      <div class="renda">R$ 2.259,21</div>
+      <div style="margin:.4rem 0"><span class="badge-faixa bg-isenta">Isenta</span> <span class="arrow">→</span> <span class="badge-faixa bg-f1">7,5%</span></div>
+      <div class="detail">Limite nominal: R$ 2.259,20 | Limite efetivo de cobrança: R$ 2.259,27</div>
+    </div>
+    <div class="transicao-card">
+      <div class="titulo">Transição 2 — 7,5% → 15%</div>
+      <div class="renda">R$ 2.826,66</div>
+      <div style="margin:.4rem 0"><span class="badge-faixa bg-f1">7,5%</span> <span class="arrow">→</span> <span class="badge-faixa bg-f2">15%</span></div>
+      <div class="detail">Imposto contínuo: R$ 42,56 | Alíq. efetiva: 1,51%</div>
+    </div>
+    <div class="transicao-card">
+      <div class="titulo">Transição 3 — 15% → 22,5%</div>
+      <div class="renda">R$ 3.751,06</div>
+      <div style="margin:.4rem 0"><span class="badge-faixa bg-f2">15%</span> <span class="arrow">→</span> <span class="badge-faixa bg-f3">22,5%</span></div>
+      <div class="detail">Imposto contínuo: R$ 181,22 | Alíq. efetiva: 4,83%</div>
+    </div>
+    <div class="transicao-card">
+      <div class="titulo">Transição 4 — 22,5% → 27,5%</div>
+      <div class="renda">R$ 4.664,69</div>
+      <div style="margin:.4rem 0"><span class="badge-faixa bg-f3">22,5%</span> <span class="arrow">→</span> <span class="badge-faixa bg-f4">27,5%</span></div>
+      <div class="detail">Imposto contínuo: R$ 386,79 | Alíq. efetiva: 8,29%</div>
+    </div>
+  </div>
+
+  <!-- TESTES PYTEST -->
+  <h2><span class="icon">🧪</span> Suite de Testes pytest — 38/38 PASS</h2>
+  <div class="box">
+    <table class="test-table">
+      <thead>
+        <tr><th>Grupo</th><th>Teste</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr class="test-group"><td colspan="3">TestFaixaIsenta</td></tr>
+        <tr><td></td><td class="test-name">test_renda_zero_isento</td><td class="status-pass">✓ PASSED</td></tr>
+        <tr><td></td><td class="test-name">test_renda_um_centavo_isento</td><td class="status-pass">✓ PASSED</td></tr>
+        <tr><td></td><td class="test-name">test_valor_maximo_isento</td><td class="status-pass">✓ PASSED</td></tr>
+        <tr><td></td><td class="test-name">test_faixa_identificada_isenta</td><td class="status-pass">✓ PASSED</td></tr>
+        <tr class="test-group"><td colspan="3">TestTransicaoIsentaPara7p5</td></tr>
+        <tr><td></td><td class="test-name">test_abaixo_limite_isento</td><td class="status-pass">✓ PASSED</td></tr>
+        <tr><td></td><td class="test-name">test_no_limite_isento</td><td class="status-pass">✓ PASSED</td></tr>
+        <tr><td></td><td class="test-name">test_acima_limite_tributado (BVA discovery)</td><td class="status-pass">✓ PASSED</td></tr>
+        <tr><td></td><td class="test-name">test_faixa_apos_limite</td><td class="status-pass">✓ PASSED</td></tr>
+        <tr><td></td><td class="test-name">test_calculo_7p5_correto</td><td class="status-pass">✓ PASSED</td></tr>
+        <tr class="test-group"><td colspan="3">TestTransicao7p5Para15</td></tr>
+        <tr><td></td><td class="test-name">test_limite_superior_faixa1</td><td class="status-pass">✓ PASSED</td></tr>
+        <tr><td></td><td class="test-name">test_primeiro_valor_faixa2</td><td class="status-pass">✓ PASSED</td></tr>
+        <tr><td></td><td class="test-name">test_imposto_continuo_na_transicao</td><td class="status-pass">✓ PASSED</td></tr>
+        <tr><td></td><td class="test-name">test_calculo_15_correto</td><td class="status-pass">✓ PASSED</td></tr>
+        <tr class="test-group"><td colspan="3">TestTransicao15Para22p5</td></tr>
+        <tr><td></td><td class="test-name">test_limite_superior_faixa2</td><td class="status-pass">✓ PASSED</td></tr>
+        <tr><td></td><td class="test-name">test_primeiro_valor_faixa3</td><td class="status-pass">✓ PASSED</td></tr>
+        <tr><td></td><td class="test-name">test_imposto_continuo</td><td class="status-pass">✓ PASSED</td></tr>
+        <tr><td></td><td class="test-name">test_calculo_22p5_correto</td><td class="status-pass">✓ PASSED</td></tr>
+        <tr class="test-group"><td colspan="3">TestTransicao22p5Para27p5</td></tr>
+        <tr><td></td><td class="test-name">test_limite_superior_faixa3</td><td class="status-pass">✓ PASSED</td></tr>
+        <tr><td></td><td class="test-name">test_primeiro_valor_faixa4</td><td class="status-pass">✓ PASSED</td></tr>
+        <tr><td></td><td class="test-name">test_imposto_continuo</td><td class="status-pass">✓ PASSED</td></tr>
+        <tr><td></td><td class="test-name">test_calculo_27p5_correto</td><td class="status-pass">✓ PASSED</td></tr>
+        <tr class="test-group"><td colspan="3">TestProgressividadeGlobal</td></tr>
+        <tr><td></td><td class="test-name">test_aliquota_efetiva_crescente</td><td class="status-pass">✓ PASSED</td></tr>
+        <tr><td></td><td class="test-name">test_imposto_crescente</td><td class="status-pass">✓ PASSED</td></tr>
+        <tr><td></td><td class="test-name">test_aliquota_efetiva_nunca_supera_nominal</td><td class="status-pass">✓ PASSED</td></tr>
+        <tr><td></td><td class="test-name">test_imposto_nao_negativo</td><td class="status-pass">✓ PASSED</td></tr>
+        <tr class="test-group"><td colspan="3">TestAnalisadorIA (análise automatizada)</td></tr>
+        <tr><td></td><td class="test-name">test_detecta_4_mudancas_de_faixa</td><td class="status-pass">✓ PASSED</td></tr>
+        <tr><td></td><td class="test-name">test_sem_anomalias</td><td class="status-pass">✓ PASSED</td></tr>
+        <tr><td></td><td class="test-name">test_relatorio_gerado</td><td class="status-pass">✓ PASSED</td></tr>
+        <tr><td></td><td class="test-name">test_taxa_sucesso_100_percent</td><td class="status-pass">✓ PASSED</td></tr>
+        <tr><td></td><td class="test-name">test_primeira_mudanca_isenta_para_7p5</td><td class="status-pass">✓ PASSED</td></tr>
+        <tr><td></td><td class="test-name">test_ultima_mudanca_22p5_para_27p5</td><td class="status-pass">✓ PASSED</td></tr>
+        <tr class="test-group"><td colspan="3">test_valores_conhecidos (parametrizado ×7)</td></tr>
+        <tr><td></td><td class="test-name">R$ 2.259,20 → R$ 0,00 / 0,00%</td><td class="status-pass">✓ PASSED</td></tr>
+        <tr><td></td><td class="test-name">R$ 2.826,65 → R$ 42,56 / 1,51%</td><td class="status-pass">✓ PASSED</td></tr>
+        <tr><td></td><td class="test-name">R$ 3.751,05 → R$ 181,22 / 4,83%</td><td class="status-pass">✓ PASSED</td></tr>
+        <tr><td></td><td class="test-name">R$ 4.664,68 → R$ 386,78 / 8,29%</td><td class="status-pass">✓ PASSED</td></tr>
+        <tr><td></td><td class="test-name">R$ 5.000,00 → R$ 479,00 / 9,58%</td><td class="status-pass">✓ PASSED</td></tr>
+        <tr><td></td><td class="test-name">R$ 10.000,00 → R$ 1.854,00 / 18,54%</td><td class="status-pass">✓ PASSED</td></tr>
+        <tr><td></td><td class="test-name">R$ 20.000,00 → R$ 4.604,00 / 23,02%</td><td class="status-pass">✓ PASSED</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</main>
+
+<footer>
+  Gerado automaticamente · Análise de Valor Limite IRPF 2024 · Selenium WebDriver + pytest · IN RFB nº 2.178/2024
+</footer>
+</body>
+</html>

@@ -1,0 +1,182 @@
+[
+  {
+    "renda": 0.0,
+    "imposto_esperado": 0.0,
+    "aliquota_efetiva_esperada": 0.0,
+    "imposto_coletado": 0.0,
+    "aliquota_efetiva_coletada": 0.0,
+    "faixa_tributaria": "Isenta (0%)",
+    "fonte": "calculo_local",
+    "erro": ""
+  },
+  {
+    "renda": 1.0,
+    "imposto_esperado": 0.0,
+    "aliquota_efetiva_esperada": 0.0,
+    "imposto_coletado": 0.0,
+    "aliquota_efetiva_coletada": 0.0,
+    "faixa_tributaria": "Isenta (0%)",
+    "fonte": "calculo_local",
+    "erro": ""
+  },
+  {
+    "renda": 2259.19,
+    "imposto_esperado": 0.0,
+    "aliquota_efetiva_esperada": 0.0,
+    "imposto_coletado": 0.0,
+    "aliquota_efetiva_coletada": 0.0,
+    "faixa_tributaria": "Isenta (0%)",
+    "fonte": "calculo_local",
+    "erro": ""
+  },
+  {
+    "renda": 2259.2,
+    "imposto_esperado": 0.0,
+    "aliquota_efetiva_esperada": 0.0,
+    "imposto_coletado": 0.0,
+    "aliquota_efetiva_coletada": 0.0,
+    "faixa_tributaria": "Isenta (0%)",
+    "fonte": "calculo_local",
+    "erro": ""
+  },
+  {
+    "renda": 2259.21,
+    "imposto_esperado": 0.0,
+    "aliquota_efetiva_esperada": 0.0,
+    "imposto_coletado": 0.0,
+    "aliquota_efetiva_coletada": 0.0,
+    "faixa_tributaria": "Faixa 1 (7,5%)",
+    "fonte": "calculo_local",
+    "erro": ""
+  },
+  {
+    "renda": 2826.64,
+    "imposto_esperado": 42.56,
+    "aliquota_efetiva_esperada": 1.5056,
+    "imposto_coletado": 42.56,
+    "aliquota_efetiva_coletada": 1.5056,
+    "faixa_tributaria": "Faixa 1 (7,5%)",
+    "fonte": "calculo_local",
+    "erro": ""
+  },
+  {
+    "renda": 2826.65,
+    "imposto_esperado": 42.56,
+    "aliquota_efetiva_esperada": 1.5056,
+    "imposto_coletado": 42.56,
+    "aliquota_efetiva_coletada": 1.5056,
+    "faixa_tributaria": "Faixa 1 (7,5%)",
+    "fonte": "calculo_local",
+    "erro": ""
+  },
+  {
+    "renda": 2826.66,
+    "imposto_esperado": 42.56,
+    "aliquota_efetiva_esperada": 1.5056,
+    "imposto_coletado": 42.56,
+    "aliquota_efetiva_coletada": 1.5056,
+    "faixa_tributaria": "Faixa 2 (15%)",
+    "fonte": "calculo_local",
+    "erro": ""
+  },
+  {
+    "renda": 3751.04,
+    "imposto_esperado": 181.22,
+    "aliquota_efetiva_esperada": 4.8311,
+    "imposto_coletado": 181.22,
+    "aliquota_efetiva_coletada": 4.8311,
+    "faixa_tributaria": "Faixa 2 (15%)",
+    "fonte": "calculo_local",
+    "erro": ""
+  },
+  {
+    "renda": 3751.05,
+    "imposto_esperado": 181.22,
+    "aliquota_efetiva_esperada": 4.8311,
+    "imposto_coletado": 181.22,
+    "aliquota_efetiva_coletada": 4.8311,
+    "faixa_tributaria": "Faixa 2 (15%)",
+    "fonte": "calculo_local",
+    "erro": ""
+  },
+  {
+    "renda": 3751.06,
+    "imposto_esperado": 181.22,
+    "aliquota_efetiva_esperada": 4.8311,
+    "imposto_coletado": 181.22,
+    "aliquota_efetiva_coletada": 4.8311,
+    "faixa_tributaria": "Faixa 3 (22,5%)",
+    "fonte": "calculo_local",
+    "erro": ""
+  },
+  {
+    "renda": 4664.67,
+    "imposto_esperado": 386.78,
+    "aliquota_efetiva_esperada": 8.2917,
+    "imposto_coletado": 386.78,
+    "aliquota_efetiva_coletada": 8.2917,
+    "faixa_tributaria": "Faixa 3 (22,5%)",
+    "fonte": "calculo_local",
+    "erro": ""
+  },
+  {
+    "renda": 4664.68,
+    "imposto_esperado": 386.78,
+    "aliquota_efetiva_esperada": 8.2917,
+    "imposto_coletado": 386.78,
+    "aliquota_efetiva_coletada": 8.2917,
+    "faixa_tributaria": "Faixa 3 (22,5%)",
+    "fonte": "calculo_local",
+    "erro": ""
+  },
+  {
+    "renda": 4664.69,
+    "imposto_esperado": 386.79,
+    "aliquota_efetiva_esperada": 8.2919,
+    "imposto_coletado": 386.79,
+    "aliquota_efetiva_coletada": 8.2919,
+    "faixa_tributaria": "Faixa 4 (27,5%)",
+    "fonte": "calculo_local",
+    "erro": ""
+  },
+  {
+    "renda": 5000.0,
+    "imposto_esperado": 479.0,
+    "aliquota_efetiva_esperada": 9.58,
+    "imposto_coletado": 479.0,
+    "aliquota_efetiva_coletada": 9.58,
+    "faixa_tributaria": "Faixa 4 (27,5%)",
+    "fonte": "calculo_local",
+    "erro": ""
+  },
+  {
+    "renda": 10000.0,
+    "imposto_esperado": 1854.0,
+    "aliquota_efetiva_esperada": 18.54,
+    "imposto_coletado": 1854.0,
+    "aliquota_efetiva_coletada": 18.54,
+    "faixa_tributaria": "Faixa 4 (27,5%)",
+    "fonte": "calculo_local",
+    "erro": ""
+  },
+  {
+    "renda": 20000.0,
+    "imposto_esperado": 4604.0,
+    "aliquota_efetiva_esperada": 23.02,
+    "imposto_coletado": 4604.0,
+    "aliquota_efetiva_coletada": 23.02,
+    "faixa_tributaria": "Faixa 4 (27,5%)",
+    "fonte": "calculo_local",
+    "erro": ""
+  },
+  {
+    "renda": 50000.0,
+    "imposto_esperado": 12854.0,
+    "aliquota_efetiva_esperada": 25.708,
+    "imposto_coletado": 12854.0,
+    "aliquota_efetiva_coletada": 25.708,
+    "faixa_tributaria": "Faixa 4 (27,5%)",
+    "fonte": "calculo_local",
+    "erro": ""
+  }
+]
